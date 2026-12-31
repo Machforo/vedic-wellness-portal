@@ -1,29 +1,11 @@
+import { PageGuard } from "@/components/SafeSection";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { lazy, Suspense, Component, ReactNode } from "react";
+import { lazy, Suspense } from "react";
 
-class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError() { return { hasError: true }; }
-  componentDidCatch(error: any, errorInfo: any) { console.error("Uncaught error:", error, errorInfo); }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-          <h2 className="text-2xl font-bold mb-4">Something went wrong.</h2>
-          <button onClick={() => window.location.reload()} className="px-6 py-2 bg-navy text-white rounded-lg">Refresh Page</button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 import Index from "./pages/Index";
 import DynamicPageRenderer from "./components/DynamicPageRenderer";
@@ -60,6 +42,14 @@ const DepartmentsIndex = lazy(() => import("./pages/Departments"));
 const Infrastructure = lazy(() => import("./pages/Infrastructure"));
 const HerbalGarden = lazy(() => import("./pages/HerbalGarden"));
 const Hostel = lazy(() => import("./pages/Hostel"));
+const Auditorium = lazy(() => import("./pages/Auditorium"));
+const Sports = lazy(() => import("./pages/Sports"));
+const Library = lazy(() => import("./pages/Library"));
+const ITLab = lazy(() => import("./pages/ITLab"));
+const CulturalActivities = lazy(() => import("./pages/CulturalActivities"));
+const Hospital = lazy(() => import("./pages/Hospital"));
+const AntiRagging = lazy(() => import("./pages/AntiRagging"));
+const GrievanceRedressal = lazy(() => import("./pages/GrievanceRedressal"));
 const AuditoriumSports = lazy(() => import("./pages/AuditoriumSports"));
 
 // Events & Gallery
@@ -105,7 +95,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
-        <ErrorBoundary>
+        <PageGuard>
           <Suspense fallback={<PageLoader />}>
             <Routes>
               {/* ── 301 Redirects ── */}
@@ -158,8 +148,16 @@ const App = () => (
 
               {/* ── Campus Facilities ── */}
               <Route path="/infrastructure" element={<Infrastructure />} />
+              <Route path="/anti-ragging" element={<AntiRagging />} />
+              <Route path="/grievance-redressal" element={<GrievanceRedressal />} />
+              <Route path="/hospital" element={<Hospital />} />
               <Route path="/herbal-garden" element={<HerbalGarden />} />
               <Route path="/hostel" element={<Hostel />} />
+              <Route path="/auditorium" element={<Auditorium />} />
+              <Route path="/sports" element={<Sports />} />
+              <Route path="/library" element={<Library />} />
+              <Route path="/it-lab" element={<ITLab />} />
+              <Route path="/cultural-activities" element={<CulturalActivities />} />
               <Route path="/auditorium-sports" element={<AuditoriumSports />} />
 
               {/* ── Events & Gallery ── */}
@@ -192,7 +190,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </ErrorBoundary>
+        </PageGuard>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

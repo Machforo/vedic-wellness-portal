@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/phone";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -37,7 +38,7 @@ export default function ContactPage() {
 
   const onSubmit = async (data: z.infer<typeof contactSchema>) => {
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -68,7 +69,7 @@ export default function ContactPage() {
                 <h2 className="text-2xl font-bold text-foreground mb-6">Contact Directory</h2>
                 <div className="space-y-4">
                   {[
-                    { icon: Phone, label: "Admissions Office", value: `${mainContact.phone} (Phone & WhatsApp)`, href: `tel:${mainContact.phone}` },
+                    { icon: Phone, label: "Admissions Office", value: `${mainContact.phone} (Phone & WhatsApp)`, href: `tel:+${phoneDigits(mainContact.phone)}` },
                     { icon: Mail, label: "Admissions Email", value: mainContact.email, href: `mailto:${mainContact.email}` },
                     { icon: Phone, label: "Hospital Desk", value: "0120-2323233", href: "tel:01202323233" },
                     { icon: Mail, label: "Principal's Office", value: "principal.ayurveda@ishan.ac", href: "mailto:principal.ayurveda@ishan.ac" },
@@ -85,7 +86,7 @@ export default function ContactPage() {
                   ))}
                 </div>
                 <div className="mt-6">
-                  <a href={`https://wa.me/91${mainContact.phone}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] text-white font-bold rounded-lg hover:bg-[#128C7E] transition-colors w-full sm:w-auto">
+                  <a href={`https://wa.me/${phoneDigits(mainContact.phone)}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] text-white font-bold rounded-lg hover:bg-[#128C7E] transition-colors w-full sm:w-auto">
                     <span className="text-lg">💬</span> Chat on WhatsApp
                   </a>
                 </div>

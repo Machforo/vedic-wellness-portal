@@ -73,7 +73,7 @@ export default function DynamicPageRenderer({ portal }: { portal: string }) {
   useEffect(() => {
     const fetchPage = async () => {
       try {
-        const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+        const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
         const res = await fetch(`${apiBase.replace('/api', '')}/api/dynamic-pages/${portal}/${slug}`);
         
         if (!res.ok) throw new Error("Not found");

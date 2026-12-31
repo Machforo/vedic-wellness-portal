@@ -1,4 +1,5 @@
-﻿import Layout from "@/components/Layout";
+﻿import { resolveIcon } from "@/lib/resolveIcon";
+import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import EnquiryCTA from "@/components/EnquiryCTA";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -44,7 +45,7 @@ export default function GreenInitiativesPage() {
               </div>
             )}
             {initiatives.map((item, i) => {
-              const Icon = item.icon;
+              const Icon = resolveIcon(item.icon);
               return (
                 <div key={item.title} className={`reveal delay-${Math.min(i, 4)}00 grid md:grid-cols-[1fr_auto] gap-6 items-center p-6 rounded-xl border bg-card`}>
                   <div className="flex gap-5">

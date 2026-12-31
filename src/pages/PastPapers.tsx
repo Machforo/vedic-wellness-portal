@@ -96,10 +96,10 @@ export default function PastPapersPage() {
                             <span className="text-xs">{p.year || "N/A"}</span>
                           </td>
                           <td className="px-6 py-4 text-right">
-                            <a href={p.fileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-gold hover:text-navy transition-colors font-bold text-xs uppercase tracking-wider">
+                            {p.fileUrl && p.fileUrl !== "#" && (<a href={p.fileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-gold hover:text-navy transition-colors font-bold text-xs uppercase tracking-wider">
                               <Download className="w-4 h-4" />
                               PDF
-                            </a>
+                            </a>)}
                           </td>
                         </tr>
                       ))}

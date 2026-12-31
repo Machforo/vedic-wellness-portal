@@ -14,7 +14,7 @@ export default function PageGallery({ images: propImages, title: propTitle, clas
   useEffect(() => {
     const fetchGlobalGallery = async () => {
       try {
-        const apiBase = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "https://ishan-backend-g096.onrender.com/api";
+        const apiBase = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "https://api.ishaninstitute.edu.in/api";
         const cleanPath = location.pathname.replace(/\/+$/, '') || '/';
         let res = await fetch(`${apiBase}/ayurveda/page-galleries/by-url?url=${encodeURIComponent(location.pathname)}`);
         if (!res.ok && cleanPath !== location.pathname) {

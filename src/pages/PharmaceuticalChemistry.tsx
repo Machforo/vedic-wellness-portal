@@ -1,3 +1,4 @@
+import { resolveIcon } from "@/lib/resolveIcon";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import EnquiryCTA from "@/components/EnquiryCTA";
@@ -41,7 +42,7 @@ export default function PharmaceuticalChemistryPage() {
           </div>
           <div className="grid sm:grid-cols-2 gap-6 max-w-6xl mx-auto">
             {highlights.map((h, i) => {
-              const Icon = h.icon;
+              const Icon = resolveIcon(h.icon);
               return (
                 <div key={h.title} className={`reveal delay-${Math.min(i, 3)}00 flex gap-5 p-6 rounded-xl border bg-card hover:shadow-[0_4px_20px_hsl(var(--navy)/0.06)] transition-shadow`}>
                   <div className="w-12 h-12 rounded-xl bg-gold-light flex items-center justify-center shrink-0">

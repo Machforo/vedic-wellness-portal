@@ -4,7 +4,7 @@ export function useIshanLawData(endpoint: string) {
   return useQuery({
     queryKey: ['ishan-law-institute', endpoint],
     queryFn: async () => {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/${endpoint}`);
       if (!response.ok) {
         throw new Error(`Failed to fetch ${endpoint} data`);

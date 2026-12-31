@@ -34,11 +34,11 @@ export default function AdmissionsEnquiryPage() {
 
     setSubmitting(true);
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, email: form.email || `${form.phone}@placeholder.com`, message: `Programme: ${form.program}. ${form.message}`, source: "Admissions Enquiry" }),
+        body: JSON.stringify({ ...form, email: form.email || "", message: `Programme: ${form.program}. ${form.message}`, source: "Admissions Enquiry" }),
       });
       if (!response.ok) {
         throw new Error("Failed to submit enquiry");

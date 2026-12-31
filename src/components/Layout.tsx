@@ -1,3 +1,4 @@
+import PageExtras from './PageExtras';
 import PageSections from './PageSections';
 import PageGallery from './PageGallery';
 import Navbar from "./Navbar";
@@ -16,6 +17,7 @@ export default function Layout({ children, isNotFound = false }: { children: Rea
       <main className="flex-1 w-full bg-background mt-0">
         <DynamicContentReorderer>{children}</DynamicContentReorderer>
       </main>
+      <PageExtras />
       <PageSections />
       <PageGallery />
       <Footer />

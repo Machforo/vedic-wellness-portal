@@ -41,7 +41,7 @@ export default function EducationOverviewPage() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-6">
-              <Link to="/courses/ba-llb" className="reveal group block p-8 rounded-xl border bg-card hover:shadow-[0_8px_30px_hsl(var(--navy)/0.1)] transition-shadow">
+              <Link to="/courses/bams" className="reveal group block p-8 rounded-xl border bg-card hover:shadow-[0_8px_30px_hsl(var(--navy)/0.1)] transition-shadow">
                 <div className="w-14 h-14 rounded-xl bg-gold-light flex items-center justify-center mb-5 group-hover:bg-gold/20 transition-colors">
                   <GraduationCap className="w-7 h-7 text-navy" />
                 </div>

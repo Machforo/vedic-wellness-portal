@@ -70,13 +70,13 @@ export function QuickEnquiry() {
     }
 
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name,
-          email: `${formData.phone}@placeholder.com`,
+          email: "",
           phone: formData.phone,
           message: formData.question,
           source: "Floating Action Quick Enquiry"

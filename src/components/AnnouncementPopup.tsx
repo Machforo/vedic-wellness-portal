@@ -53,7 +53,7 @@ export default function AnnouncementPopup() {
               
               <h2 className="text-3xl font-bold text-navy mb-4">Admissions Open 2025-26</h2>
               <p className="text-foreground/70 leading-relaxed mb-8">
-                BAMS Admissions are open for 2025-26 session at Ishan Ayurvedic Medical College (IAMC), Greater Noida. NCISM-approved — limited seats available via NEET-UG & AYUSH Counselling.
+                BAMS Admissions are open for 2025-26 session at Ishan Ayurvedic Medical College (IAMC), Greater Noida. NCISM-approved â€” limited seats available via NEET-UG & AYUSH Counselling.
               </p>
 
               <div className="space-y-3">

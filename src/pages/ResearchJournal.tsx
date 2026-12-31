@@ -52,7 +52,7 @@ export default function ResearchJournalPage() {
               </div>
             ))}
           </div>
-          {journal.guidelinesLink && (
+          {journal.guidelinesLink && journal.guidelinesLink !== "#" && (
             <div className="text-center">
               <a href={journal.guidelinesLink} className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-navy font-bold rounded-xl hover:bg-gold/90 transition-all">
                 <FileText className="w-4 h-4" /> Download Submission Guidelines

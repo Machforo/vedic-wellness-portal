@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/phone";
 import { Mail, Phone, MapPin, Facebook, Instagram, Youtube, Linkedin, Twitter } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAyurvedaData } from "@/hooks/useAyurvedaData";
@@ -120,7 +121,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 shrink-0 text-gold" />
-                <a href={`tel:+91${contact.phone}`} className="text-sm text-primary-foreground/50 hover:text-white transition-colors">{contact.phone}</a>
+                <a href={`tel:+${phoneDigits(contact.phone)}`} className="text-sm text-primary-foreground/50 hover:text-white transition-colors">{contact.phone}</a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 shrink-0 text-gold" />

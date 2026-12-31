@@ -47,6 +47,7 @@ export default function PublicationsPage() {
                     <div className="flex flex-wrap gap-2 items-center">
                       <span className="px-2.5 py-1 rounded-md bg-muted text-xs font-medium text-muted-foreground">{p.journal}</span>
                       <span className="px-2.5 py-1 rounded-md bg-gold-light text-xs font-medium text-navy">{p.year}</span>
+                      {p.doi && p.doi !== "#" && <a href={/^https?:/.test(p.doi) ? p.doi : `https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" className="text-xs text-navy underline">DOI: {p.doi}</a>}
                     </div>
                   </div>
                 </div>

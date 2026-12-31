@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/phone";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import EnquiryCTA from "@/components/EnquiryCTA";
@@ -78,8 +79,8 @@ export default function AdmissionsPage() {
                 <h3 className="font-bold text-white mb-4 flex items-center gap-2"><Phone className="w-5 h-5 text-gold" />Admissions Helpline</h3>
                 <p className="text-white/70 text-sm leading-relaxed mb-6">Our admissions counsellors are available Mon-Sat, 9 AM-5 PM to answer all NEET, counselling, eligibility, and documentation queries.</p>
                 <div className="space-y-3">
-                  <a href={`tel:+91${helpContact}`} className="flex items-center gap-2 text-gold font-bold hover:text-white transition-colors"><Phone className="w-4 h-4" />{helpContact}</a>
-                  <a href={`https://wa.me/${whatsappContact}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-gold text-navy font-bold rounded-xl hover:bg-white transition-all w-full justify-center">WhatsApp Us <ArrowRight className="w-4 h-4" /></a>
+                  <a href={`tel:+${phoneDigits(helpContact)}`} className="flex items-center gap-2 text-gold font-bold hover:text-white transition-colors"><Phone className="w-4 h-4" />{helpContact}</a>
+                  <a href={`https://wa.me/${phoneDigits(whatsappContact)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-gold text-navy font-bold rounded-xl hover:bg-white transition-all w-full justify-center">WhatsApp Us <ArrowRight className="w-4 h-4" /></a>
                 </div>
               </div>
               {admissionProcess?.counsellorImage && (

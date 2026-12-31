@@ -44,12 +44,12 @@ export default function ThankYouPage() {
             <div className="pt-6 border-t">
               <h4 className="text-sm font-bold text-foreground uppercase tracking-widest mb-4">Explore More</h4>
               <div className="flex flex-col gap-3">
-                <Link to="/courses/ba-llb" className="group flex items-center justify-between p-3 rounded-lg bg-muted hover:bg-gold-light/30 transition-colors">
-                  <span className="text-sm font-semibold text-foreground group-hover:text-navy transition-colors">BA LLB (Hons) Programme</span>
+                <Link to="/courses/bams" className="group flex items-center justify-between p-3 rounded-lg bg-muted hover:bg-gold-light/30 transition-colors">
+                  <span className="text-sm font-semibold text-foreground group-hover:text-navy transition-colors">BAMS Programme</span>
                   <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-navy transition-colors" />
                 </Link>
-                <Link to="/moot-court" className="group flex items-center justify-between p-3 rounded-lg bg-muted hover:bg-gold-light/30 transition-colors">
-                  <span className="text-sm font-semibold text-foreground group-hover:text-navy transition-colors">Discover Moot Court Training</span>
+                <Link to="/herbal-garden" className="group flex items-center justify-between p-3 rounded-lg bg-muted hover:bg-gold-light/30 transition-colors">
+                  <span className="text-sm font-semibold text-foreground group-hover:text-navy transition-colors">Explore the Herbal Garden</span>
                   <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-navy transition-colors" />
                 </Link>
                 <Link to="/news-events" className="group flex items-center justify-between p-3 rounded-lg bg-muted hover:bg-gold-light/30 transition-colors">

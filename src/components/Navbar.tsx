@@ -1,3 +1,4 @@
+import { phoneDigits } from "@/lib/phone";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -375,7 +376,7 @@ export default function Navbar({ isNotFound = false }: { isNotFound?: boolean })
               <a href={`mailto:${contactEmail}`} className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
                 <Mail className="w-3.5 h-3.5" /> {contactEmail}
               </a>
-              <a href={`tel:+91${contactPhone}`} className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
+              <a href={`tel:+${phoneDigits(contactPhone)}`} className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
                 <Phone className="w-3.5 h-3.5" /> {contactPhone}
               </a>
             </div>

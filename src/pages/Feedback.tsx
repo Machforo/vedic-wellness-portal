@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { submitLead } from "@/lib/submitLead";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -8,6 +11,24 @@ export default function FeedbackPage() {
   const ref = useScrollReveal();
   const { data } = useAyurvedaData("research");
   const feedback = data?.feedback || {};
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (submitting) return;
+    const form = e.currentTarget;
+    const values = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    setSubmitting(true);
+    try {
+      await submitLead({ ...values, name: values.name?.trim() || "Anonymous", source: "Feedback" });
+      form.reset();
+      toast.success("Feedback submitted successfully. Thank you!");
+    } catch {
+      toast.error("We could not send your feedback. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
   const programmes = feedback.programmes?.length > 0
     ? feedback.programmes.map((p: any) => p.label || p)
     : ["BAMS", "MD (Ayurveda)", "None"];
@@ -33,22 +54,22 @@ export default function FeedbackPage() {
               </div>
             </div>
             <div className="reveal delay-100 bg-card rounded-2xl p-8 shadow-sm border">
-              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert("Feedback submitted successfully. Thank you!"); }}>
+              <form className="space-y-4" onSubmit={handleSubmit}>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <input type="text" placeholder="Your Name (optional)" className="w-full px-4 py-3 text-sm rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow" />
-                  <select required className="w-full px-4 py-3 text-sm rounded-lg border bg-background text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow">
+                  <input name="name" type="text" placeholder="Your Name (optional)" className="w-full px-4 py-3 text-sm rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow" />
+                  <select name="userType" aria-label="I am a" required className="w-full px-4 py-3 text-sm rounded-lg border bg-background text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow">
                     <option value="">I am a...*</option>
                     <option>Student</option><option>Parent</option><option>Visitor</option>
                   </select>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <select className="w-full px-4 py-3 text-sm rounded-lg border bg-background text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow">
+                  <select name="programme" aria-label="Programme" className="w-full px-4 py-3 text-sm rounded-lg border bg-background text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow">
                     <option value="">Programme (Optional)</option>
                     {programmes.map((p: string) => <option key={p}>{p}</option>)}
                   </select>
-                  <input type="text" placeholder="Subject*" required className="w-full px-4 py-3 text-sm rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow" />
+                  <input name="subject" type="text" placeholder="Subject*" required className="w-full px-4 py-3 text-sm rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow" />
                 </div>
-                <textarea placeholder="Your Message*" required rows={5} className="w-full px-4 py-3 text-sm rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow resize-none" />
+                <textarea name="message" placeholder="Your Message*" required rows={5} className="w-full px-4 py-3 text-sm rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold)/0.5)] transition-shadow resize-none" />
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-t mt-4 pt-4">
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-medium text-foreground">Rating:</span>
@@ -61,7 +82,7 @@ export default function FeedbackPage() {
                       ))}
                     </div>
                   </div>
-                  <button type="submit" className="w-full sm:w-auto px-8 py-3 text-sm font-semibold bg-navy text-primary-foreground rounded-lg shadow-lg hover:bg-navy/90 transition-all active:scale-[0.97]">Submit Feedback</button>
+                  <button type="submit" disabled={submitting} className="w-full sm:w-auto px-8 py-3 text-sm font-semibold bg-navy text-primary-foreground rounded-lg shadow-lg hover:bg-navy/90 transition-all active:scale-[0.97]">Submit Feedback</button>
                 </div>
               </form>
             </div>

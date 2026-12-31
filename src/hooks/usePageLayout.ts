@@ -28,7 +28,7 @@ export function usePageLayout(pageId: string) {
   return useQuery<PageLayoutResponse>({
     queryKey: ["ayurveda-page-layout", pageId],
     queryFn: async () => {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/page-layout/${pageId}`);
       if (!response.ok) {
         throw new Error(`Failed to fetch page layout for ${pageId}`);

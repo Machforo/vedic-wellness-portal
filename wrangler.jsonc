@@ -1,0 +1,12 @@
+{
+  "name": "vedic-wellness-portal",
+  "account_id": "d6cc10847484a27b67ffeda72e3cef35",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "ayurveda.ishaninstitute.edu.in", "custom_domain": true }
+  ]
+}

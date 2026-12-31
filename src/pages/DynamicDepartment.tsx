@@ -88,7 +88,7 @@ function DepartmentContent({ dept }: { dept: any }) {
 
           )}
 
-          {((dept?.equipmentCloseups && dept.equipmentCloseups.length > 0) || (dept?.studentsWorkingImages && dept.studentsWorkingImages.length > 0)) && (
+          {((dept?.equipmentCloseups && dept.equipmentCloseups.length > 0) || (dept?.studentsWorkingImages && dept.studentsWorkingImages.length > 0) || dept?.safetySignageImage) && (
             <div className="mt-16 pt-16 border-t border-border">
               <h3 className="font-bold text-foreground mb-8 text-center">Laboratory & Practical Training</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -102,6 +102,7 @@ function DepartmentContent({ dept }: { dept: any }) {
                     )}
                   </div>
                 ))}
+                {dept?.safetySignageImage && <img src={dept.safetySignageImage} alt="Safety signage" loading="lazy" className="w-full h-56 object-cover rounded-2xl" />}
                 {dept?.studentsWorkingImages?.map((photo: any, idx: number) => (
                   <div key={`st-${idx}`} className="rounded-xl overflow-hidden aspect-[4/3] group relative shadow-sm border border-border">
                     <img src={photo.image} alt={photo.caption || "Students Working"} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />

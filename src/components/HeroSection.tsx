@@ -90,11 +90,11 @@ export default function HeroSection() {
 
     if (!/^\d{10}$/.test(formData.phone)) { toast.error("Please enter a valid 10-digit phone number."); return; }
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, email: `${formData.phone}@placeholder.com`, message: `Course: ${formData.course}`, source: "Hero Section" }),
+        body: JSON.stringify({ ...formData, email: "", message: `Course: ${formData.course}`, source: "Hero Section" }),
       });
       if (!response.ok) {
         throw new Error("Failed to submit enquiry");

@@ -61,7 +61,7 @@ export default function PlacementsPage() {
                 {placementProcess.map((step: any, i: number) => (
                   <div key={i} className="flex gap-4 items-start p-4 rounded-lg border bg-card">
                     <div className="w-8 h-8 rounded-full bg-navy flex items-center justify-center shrink-0"><span className="text-xs font-bold text-primary-foreground">{step.step || i+1}</span></div>
-                    <p className="text-sm">{step.desc}</p>
+                    <p className="text-sm">{step.title ? <strong>{step.title}. </strong> : null}{step.desc}</p>
                   </div>
                 ))}
               </div>
@@ -105,7 +105,7 @@ export default function PlacementsPage() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-foreground">{t.name}</p>
-                        <p className="text-xs text-muted-foreground">{t.program || "BAMS"}{(t.program || "BAMS") && t.company ? " → " : ""}{t.company}</p>
+                        <p className="text-xs text-muted-foreground">{t.program || "BAMS"}{t.batch ? ` · ${t.batch}` : ""}{t.role || t.company ? " → " : ""}{[t.role, t.company].filter(Boolean).join(", ")}</p>
                         {t.package && <p className="text-xs font-medium text-gold">{t.package}</p>}
                       </div>
                     </div>

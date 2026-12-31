@@ -82,6 +82,7 @@ export default function EventsCalendarPage() {
                       </div>
                       <div>
                         <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-navy transition-colors">{e.title}</h3>
+                        {e.image && <img src={e.image} alt={e.title} loading="lazy" className="mb-3 w-full max-w-sm h-40 object-cover rounded-xl" />}
                         {e.description && <p className="text-sm leading-relaxed text-foreground/70 line-clamp-2">{e.description}</p>}
                       </div>
                     </div>

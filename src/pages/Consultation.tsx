@@ -32,11 +32,11 @@ export default function Consultation() {
     }
 
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "https://ishan-backend-g096.onrender.com/api";
+      const apiBase = import.meta.env.VITE_API_URL || "https://api.ishaninstitute.edu.in/api";
       const response = await fetch(`${apiBase}/ayurveda/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, email: `${formData.phone}@placeholder.com`, message: `Consultation Booking: ${formData.course} on ${formData.date} at ${formData.time}`, source: "Consultation Page" }),
+        body: JSON.stringify({ ...formData, email: "", message: `Consultation Booking: ${formData.course} on ${formData.date} at ${formData.time}`, source: "Consultation Page" }),
       });
       if (!response.ok) {
         throw new Error("Failed to book consultation");

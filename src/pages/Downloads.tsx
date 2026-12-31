@@ -51,7 +51,7 @@ export default function DownloadsPage() {
                   <h3 className="text-sm font-medium text-foreground truncate">{d.title}</h3>
                   <p className="text-xs text-muted-foreground">PDF Document</p>
                 </div>
-                <a href={d.fileUrl} target="_blank" rel="noreferrer" className="shrink-0 p-2 rounded-lg hover:bg-muted transition-colors text-navy hover:text-gold"><Download className="w-4 h-4" /></a>
+                {d.fileUrl && d.fileUrl !== "#" && (<a href={d.fileUrl} target="_blank" rel="noreferrer" className="shrink-0 p-2 rounded-lg hover:bg-muted transition-colors text-navy hover:text-gold"><Download className="w-4 h-4" /></a>)}
               </div>
             ))}
           </div>
